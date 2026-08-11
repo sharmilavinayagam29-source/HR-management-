@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonibytes Edutech · HR Hub</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      transition: background-color 0.25s ease, border-color 0.2s, color 0.2s;
+    }
+
+    :root {
+      --bg-body: #f4f7fc;
+      --bg-dash: white;
+      --bg-card: #f9fbfd;
+      --border-light: #eef3f8;
+      --text-primary: #0b293f;
+      --text-secondary: #1b3347;
+      --text-muted: #5f7d99;
+      --bg-input: #f2f6fb;
+      --border-input: #e3eaf2;
+      --shadow: 0 20px 40px rgba(0, 20, 40, 0.08);
+      --badge-bg: #dceaf5;
+      --badge-text: #1a4770;
+      --table-header: #f8fafc;
+      --table-border: #e9eff5;
+      --hover-bg: #eef4fa;
+      --toast-bg: #1d3b57;
+    }
+
+    body.dark {
+      --bg-body: #121b26;
+      --bg-dash: #1e2a38;
+      --bg-card: #26323f;
+      --border-light: #334253;
+      --text-primary: #e8edf2;
+      --text-secondary: #cfdce6;
+      --text-muted: #95adc4;
+      --bg-input: #2b3a4a;
+      --border-input: #3e5062;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      --badge-bg: #2d4055;
+      --badge-text: #b6d2e8;
+      --table-header: #1f2d3d;
+      --table-border: #2f4053;
+      --hover-bg: #2d3f52;
+      --toast-bg: #2d4055;
+    }
+
+    body {
+      background: var(--bg-body);
+      min-height: 100vh;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .dashboard {
+      max-width: 1440px;
+      width: 100%;
+      background: var(--bg-dash);
+      border-radius: 2.5rem;
+      box-shadow: var(--shadow);
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    /* header */
+    .brand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand i {
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      padding: 0.5rem;
+      border-radius: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .brand span {
+      font-weight: 300;
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-left: 0.3rem;
+    }
+
+    .badge-startup {
+      background: var(--badge-bg);
+      padding: 0.45rem 1.2rem;
+      border-radius: 100px;
+      color: var(--badge-text);
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .theme-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 60px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--hover-bg);
+    }
+
+    /* stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      padding: 1.2rem 1.2rem 1rem;
+      border-radius: 1.8rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 0.3rem;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      padding: 0.3rem 0.3rem 0.3rem 1.2rem;
+      border-radius: 60px;
+      flex: 1 1 260px;
+      border: 1px solid var(--border-input);
+    }
+
+    .search-wrapper i {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .search-wrapper input {
+      border: none;
+      background: transparent;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.95rem;
+      width: 100%;
+      outline: none;
+      color: var(--text-primary);
+    }
+
+    .search-wrapper input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .search-wrapper button {
+      background: #1d3b57;
+      border: none;
+      color: white;
+      padding: 0.55rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    body.dark .search-wrapper button { background: #2a4b6a; }
+
+    .action-group {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: var(--bg-dash);
+      border: 1px solid var(--border-input);
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-outline:hover { background: var(--hover-bg); }
+
+    .btn-primary {
+      background: #1d3b57;
+      border: none;
+      padding: 0.6rem 1.6rem;
+      border-radius: 40px;
+      color: white;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    body.dark .btn-primary { background: #2a4b6a; }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    /* table */
+    .table-container {
+      background: var(--bg-dash);
+      border-radius: 2rem;
+      border: 1px solid var(--table-border);
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      min-width: 750px;
+    }
+
+    th {
+      text-align: left;
+      padding: 1.1rem 1.2rem;
+      background: var(--table-header);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--table-border);
+    }
+
+    td {
+      padding: 0.7rem 1.2rem;
+      border-bottom: 1px solid var(--table-border);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .employee-name {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      background: var(--badge-bg);
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .editable-field {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      min-width: 60px;
+      display: inline-block;
+      cursor: text;
+    }
+    .editable-field:hover { background: var(--hover-bg); border-color: var(--border-input); }
+    .editable-field:focus {
+      outline: none;
+      background: var(--bg-dash);
+      border-color: #1d3b57;
+      box-shadow: 0 0 0 3px rgba(29,59,87,0.15);
+    }
+
+    .role-badge {
+      background: var(--badge-bg);
+      padding: 0.2rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--badge-text);
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #ddf0e6;
+      padding: 0.2rem 0.9rem 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #126b4b;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    body.dark .status-badge { background: #1d4a3a; color: #8fd4b0; }
+    .status-badge.inactive {
+      background: #f2e9e9;
+      color: #994545;
+    }
+    body.dark .status-badge.inactive { background: #4a2a2a; color: #dba0a0; }
+    .status-badge:hover { filter: brightness(0.95); border-color: var(--border-input); }
+
+    .action-icons i {
+      color: var(--text-muted);
+      margin: 0 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 5px;
+      border-radius: 30px;
+    }
+    .action-icons i:hover { background: var(--hover-bg); color: var(--text-primary); }
+    .action-icons .fa-trash-alt:hover { background: #fce4e4; color: #b13b3b; }
+    .action-icons .fa-folder-open:hover { color: #f5b342; }
+
+    /* file manager modal */
+    .file-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(3px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .file-modal.active { display: flex; }
+
+    .file-modal-content {
+      background: var(--bg-dash);
+      border-radius: 2rem;
+      padding: 2rem 2rem 2.2rem;
+      max-width: 560px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      border: 1px solid var(--border-light);
+    }
+
+    .file-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .file-modal-header h2 {
+      color: var(--text-primary);
+      font-size: 1.4rem;
+    }
+    .file-modal-header i {
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .file-modal-header i:hover { color: var(--text-primary); }
+
+    .file-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+    .file-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      background: var(--bg-card);
+      border-radius: 1rem;
+      margin-bottom: 0.6rem;
+      border: 1px solid var(--border-light);
+    }
+    .file-list li span { color: var(--text-secondary); }
+    .file-list li i { color: var(--text-muted); cursor: pointer; }
+    .file-list li i:hover { color: #e74c3c; }
+
+    .file-upload-area {
+      border: 2px dashed var(--border-input);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      text-align: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .file-upload-area:hover { background: var(--hover-bg); }
+    .file-upload-area input { display: none; }
+
+    .footer-note {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .toast-message {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--toast-bg);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+    .toast-message.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 700px) {
+      .dashboard { padding: 1.2rem; }
+      .brand h1 { font-size: 1.4rem; }
+      .stat-number { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+  
+  <!-- header -->
+  <div class="brand-header">
+    <div class="brand">
+      <i class="fas fa-graduation-cap"></i>
+      <h1>Bonibytes <span>Edutech</span></h1>
+      <span class="badge-startup"><i class="fas fa-rocket"></i> HR · dark + files</span>
+    </div>
+    <div class="header-controls">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> <span id="themeLabel">Dark</span></button>
+      <span style="background: var(--badge-bg); color: var(--badge-text); padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.8rem; font-weight: 500;">HR team</span>
+    </div>
+  </div>
+
+  <!-- stats -->
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label"><i class="fas fa-users"></i> total</div><div class="stat-number" id="totalEmployees">0</div><div class="stat-sub">employees</div></div>
+    <div class="stat-card"><div class="stat-label"><i class="fas fa-user-check"></i> active</div><div class="stat-number" id="activeCount">0</div><div class="stat-sub">workforce</div></div>
+    <div class="stat-card"><div class="stat-label"><i class="fas fa-clock"></i> on leave</div><div class="stat-number" id="leaveCount">0</div><div class="stat-sub">today</div></div>
+    <div class="stat-card"><div class="stat-label"><i class="fas fa-calendar-plus"></i> new hires</div><div class="stat-number" id="newHires">0</div><div class="stat-sub">last 30d</div></div>
+  </div>
+
+  <!-- toolbar -->
+  <div class="toolbar">
+    <div class="search-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search name, role...">
+      <button id="searchBtn"><i class="fas fa-arrow-right"></i> Go</button>
+    </div>
+    <div class="action-group">
+      <button class="btn-outline" id="resetFilterBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+      <button class="btn-primary" id="addEmployeeBtn"><i class="fas fa-plus"></i> Add</button>
+      <button class="btn-outline" id="syncBackendBtn"><i class="fas fa-cloud-upload-alt"></i> Sync</button>
+    </div>
+  </div>
+
+  <!-- table -->
+  <div class="table-container">
+    <table>
+      <thead><tr><th>Employee</th><th>Role</th><th>Department</th><th>Status</th><th style="text-align: center;">Actions</th></tr></thead>
+      <tbody id="employeeTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="footer-note">
+    <span><i class="fas fa-people-arrows"></i> Bonibytes · inline edit ready</span>
+    <span><i class="fas fa-sync-alt"></i> <span id="updateTime">just now</span></span>
+  </div>
+</div>
+
+<!-- File Manager Modal -->
+<div id="fileModal" class="file-modal">
+  <div class="file-modal-content">
+    <div class="file-modal-header">
+      <h2><i class="fas fa-folder-open" style="margin-right: 8px;"></i> <span id="fileModalTitle">Documents</span></h2>
+      <i class="fas fa-times" id="closeFileModal"></i>
+    </div>
+    <ul class="file-list" id="fileList"></ul>
+    <div class="file-upload-area" id="fileUploadArea">
+      <i class="fas fa-cloud-upload-alt fa-2x" style="display:block; margin-bottom:6px;"></i>
+      <span>Click to upload or drag & drop</span>
+      <input type="file" id="fileInput" multiple>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast-message"><i class="fas fa-check-circle"></i> <span id="toastText">Done</span></div>
+
+<script>
+  (function() {
+    // ---------- DATA ----------
+    let employees = [
+      { id: 1, name: 'Ananya Reddy', role: 'HR Lead', dept: 'People Ops', status: 'active' },
+      { id: 2, name: 'Rahul Sharma', role: 'Tech Lead', dept: 'Engineering', status: 'active' },
+      { id: 3, name: 'Priya Mehta', role: 'Content Strategist', dept: 'EdTech', status: 'active' },
+      { id: 4, name: 'Arjun Nair', role: 'Frontend Dev', dept: 'Engineering', status: 'active' },
+      { id: 5, name: 'Sneha Iyer', role: 'Product Manager', dept: 'Product', status: 'leave' },
+      { id: 6, name: 'Karan Joshi', role: 'Backend Dev', dept: 'Engineering', status: 'active' },
+      { id: 7, name: 'Maya Pillai', role: 'UX Designer', dept: 'Design', status: 'active' },
+      { id: 8, name: 'Vikram Raj', role: 'Data Analyst', dept: 'Analytics', status: 'inactive' },
+      { id: 9, name: 'Neha Desai', role: 'Marketing Lead', dept: 'Marketing', status: 'leave' },
+      { id: 10, name: 'Suresh Kumar', role: 'DevOps', dept: 'Engineering', status: 'active' },
+      { id: 11, name: 'Kavya Nambiar', role: 'Learning Designer', dept: 'EdTech', status: 'active' },
+      { id: 12, name: 'Girish Pai', role: 'Finance Associate', dept: 'Finance', status: 'inactive' },
+      { id: 13, name: 'Deepa Rani', role: 'HR Associate', dept: 'People Ops', status: 'leave' },
+      { id: 14, name: 'Arvind Seth', role: 'QA Engineer', dept: 'Engineering', status: 'active' }
+    ];
+    let nextId = 15;
+
+    // file storage: { employeeId: [ { name, size, type, lastModified } ] }
+    const fileStore = new Map();
+    // seed some files
+    fileStore.set(1, [{ name: 'contract_ananya.pdf', size: 240000, type: 'application/pdf', lastModified: Date.now() - 86400000 }]);
+    fileStore.set(2, [{ name: 'resume_rahul.docx', size: 180000, type: 'application/docx', lastModified: Date.now() - 172800000 }]);
+
+    // DOM refs
+    const tbody = document.getElementById('employeeTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const resetBtn = document.getElementById('resetFilterBtn');
+    const addBtn = document.getElementById('addEmployeeBtn');
+    const syncBtn = document.getElementById('syncBackendBtn');
+    const updateTimeSpan = document.getElementById('updateTime');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    const totalEl = document.getElementById('totalEmployees');
+    const activeEl = document.getElementById('activeCount');
+    const leaveEl = document.getElementById('leaveCount');
+    const newHiresEl = document.getElementById('newHires');
+
+    // file modal
+    const fileModal = document.getElementById('fileModal');
+    const closeFileModal = document.getElementById('closeFileModal');
+    const fileList = document.getElementById('fileList');
+    const fileInput = document.getElementById('fileInput');
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const fileModalTitle = document.getElementById('fileModalTitle');
+    let currentFileEmployeeId = null;
+
+    // theme
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    let filteredEmployees = [...employees];
+
+    // ---------- TOAST ----------
+    function showToast(msg, icon = 'fa-check-circle') {
+      toastText.textContent = msg;
+      toast.querySelector('i').className = `fas ${icon}`;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // ---------- HELPERS ----------
+    function getInitials(name) {
+      return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    }
+
+    function getStatusBadge(status) {
+      const label = status === 'active' ? 'Active' : status === 'leave' ? 'On leave' : 'Inactive';
+      const cls = status === 'inactive' ? 'inactive' : '';
+      return `<span class="status-badge ${cls}" data-status="${status}"><i class="fas fa-circle"></i> ${label}</span>`;
+    }
+
+    function updateStats() {
+      const total = employees.length;
+      const active = employees.filter(e => e.status === 'active').length;
+      const leave = employees.filter(e => e.status === 'leave').length;
+      const newHires = employees.filter(e => e.id > 10).length;
+      totalEl.textContent = total;
+      activeEl.textContent = active;
+      leaveEl.textContent = leave;
+      newHiresEl.textContent = newHires;
+    }
+
+    function renderTable(list) {
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2.5rem; color:var(--text-muted);"><i class="fas fa-user-slash"></i> No employees</td></tr>`;
+        updateStats();
+        return;
+      }
+      let html = '';
+      list.forEach(emp => {
+        const initials = getInitials(emp.name);
+        html += `
+          <tr data-id="${emp.id}">
+            <td><div class="employee-name"><span class="avatar">${initials}</span><span class="editable-field" contenteditable="true" data-field="name">${emp.name}</span></div></td>
+            <td><span class="editable-field" contenteditable="true" data-field="role">${emp.role}</span></td>
+            <td><span class="editable-field" contenteditable="true" data-field="dept">${emp.dept}</span></td>
+            <td><span class="status-badge status-clickable ${emp.status === 'inactive' ? 'inactive' : ''}" data-status="${emp.status}" style="cursor:pointer;"><i class="fas fa-circle"></i> ${emp.status === 'active' ? 'Active' : emp.status === 'leave' ? 'On leave' : 'Inactive'}</span></td>
+            <td style="text-align:center;">
+              <div class="action-icons">
+                <i class="fas fa-folder-open open-files" title="Files" style="color:#f5b342;"></i>
+                <i class="fas fa-save save-row" title="Save"></i>
+                <i class="fas fa-trash-alt delete-row" title="Delete"></i>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+      updateStats();
+      const now = new Date();
+      updateTimeSpan.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      filteredEmployees = q === '' ? [...employees] : employees.filter(e =>
+        e.name.toLowerCase().includes(q) || e.role.toLowerCase().includes(q) || e.dept.toLowerCase().includes(q)
+      );
+      renderTable(filteredEmployees);
+    }
+    function resetFilter() { searchInput.value = ''; applyFilter(); }
+
+    // ---------- CRUD ----------
+    function saveEmployeeData(id, field, value) {
+      const emp = employees.find(e => e.id === id);
+      if (!emp) return false;
+      if (!value) { showToast('Value cannot be empty', 'fa-exclamation-triangle'); return false; }
+      emp[field] = value;
+      applyFilter();
+      showToast(`Updated ${field}`, 'fa-edit');
+      simulateBackend('PATCH', { id, field, value });
+      return true;
+    }
+
+    function deleteEmployee(id) {
+      const emp = employees.find(e => e.id === id);
+      if (!emp) return;
+      employees = employees.filter(e => e.id !== id);
+      fileStore.delete(id);
+      applyFilter();
+      showToast(`Removed ${emp.name}`, 'fa-trash-alt');
+      simulateBackend('DELETE', { id });
+    }
+
+    function addEmployee(name, role, dept, status = 'active') {
+      const newEmp = { id: nextId++, name, role, dept, status };
+      employees.push(newEmp);
+      applyFilter();
+      showToast(`Added ${name}`, 'fa-user-plus');
+      simulateBackend('POST', newEmp);
+    }
+
+    function changeStatus(id, newStatus) {
+      const emp = employees.find(e => e.id === id);
+      if (!emp) return;
+      emp.status = newStatus;
+      applyFilter();
+      showToast(`Status updated`, 'fa-sync');
+      simulateBackend('PATCH', { id, status: newStatus });
+    }
+
+    function simulateBackend(method, payload) {
+      console.log(`[Backend] ${method}`, payload);
+    }
+
+    // ---------- FILE MANAGEMENT ----------
+    function openFileManager(empId) {
+      currentFileEmployeeId = empId;
+      const emp = employees.find(e => e.id === empId);
+      fileModalTitle.textContent = `📄 ${emp ? emp.name : 'Employee'} · Documents`;
+      renderFileList(empId);
+      fileModal.classList.add('active');
+    }
+
+    function renderFileList(empId) {
+      const files = fileStore.get(empId) || [];
+      if (files.length === 0) {
+        fileList.innerHTML = `<li style="justify-content:center; color:var(--text-muted);"><i class="fas fa-info-circle"></i> No files uploaded</li>`;
+        return;
+      }
+      fileList.innerHTML = files.map((f, idx) => `
+        <li>
+          <span><i class="fas fa-file" style="margin-right:8px;color:#f5b342;"></i> ${f.name} (${(f.size/1024).toFixed(1)} KB)</span>
+          <i class="fas fa-trash-alt delete-file" data-index="${idx}" style="color:#b13b3b;"></i>
+        </li>
+      `).join('');
+    }
+
+    function addFiles(empId, fileListObj) {
+      if (!fileStore.has(empId)) fileStore.set(empId, []);
+      const existing = fileStore.get(empId);
+      for (let f of fileListObj) {
+        existing.push({ name: f.name, size: f.size, type: f.type, lastModified: f.lastModified });
+      }
+      renderFileList(empId);
+      showToast(`Added ${fileListObj.length} file(s)`, 'fa-upload');
+      simulateBackend('POST', { action: 'upload', empId, files: fileListObj.map(f => f.name) });
+    }
+
+    function deleteFile(empId, index) {
+      const files = fileStore.get(empId);
+      if (!files || index >= files.length) return;
+      const removed = files.splice(index, 1);
+      renderFileList(empId);
+      showToast(`Deleted ${removed[0].name}`, 'fa-trash-alt');
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    // Theme toggle
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      themeToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+      localStorage.setItem('bonibytes-theme', isDark ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('bonibytes-theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeLabel.textContent = 'Light';
+      themeToggle.querySelector('i').className = 'fas fa-sun';
+    }
+
+    // Table events (delegated)
+    tbody.addEventListener('blur', function(e) {
+      const target = e.target.closest('.editable-field');
+      if (!target) return;
+      const row = target.closest('tr');
+      if (!row) return;
+      const id = parseInt(row.dataset.id);
+      const field = target.dataset.field;
+      const val = target.textContent.trim();
+      if (!val) {
+        const emp = employees.find(e => e.id === id);
+        if (emp) target.textContent = emp[field];
+        showToast('Cannot be empty', 'fa-exclamation-triangle');
+        return;
+      }
+      saveEmployeeData(id, field, val);
+    }, true);
+
+    tbody.addEventListener('click', function(e) {
+      // status click
+      if (e.target.closest('.status-clickable')) {
+        const span = e.target.closest('.status-clickable');
+        const row = span.closest('tr');
+        if (!row) return;
+        const id = parseInt(row.dataset.id);
+        const current = span.dataset.status;
+        const next = current === 'active' ? 'leave' : current === 'leave' ? 'inactive' : 'active';
+        changeStatus(id, next);
+        return;
+      }
+
+      // delete
+      if (e.target.classList.contains('delete-row')) {
+        const row = e.target.closest('tr');
+        if (!row) return;
+        const id = parseInt(row.dataset.id);
+        if (confirm('Delete this employee?')) deleteEmployee(id);
+        return;
+      }
+
+      // save row
+      if (e.target.classList.contains('save-row')) {
+        const row = e.target.closest('tr');
+        if (!row) return;
+        const id = parseInt(row.dataset.id);
+        const fields = row.querySelectorAll('.editable-field');
+        fields.forEach(el => {
+          const field = el.dataset.field;
+          const val = el.textContent.trim();
+          if (val) saveEmployeeData(id, field, val);
+        });
+        showToast('Changes saved', 'fa-save');
+        return;
+      }
+
+      // open files
+      if (e.target.classList.contains('open-files')) {
+        const row = e.target.closest('tr');
+        if (!row) return;
+        const id = parseInt(row.dataset.id);
+        openFileManager(id);
+      }
+    });
+
+    // File modal
+    closeFileModal.addEventListener('click', () => fileModal.classList.remove('active'));
+    fileModal.addEventListener('click', (e) => { if (e.target === fileModal) fileModal.classList.remove('active'); });
+
+    fileUploadArea.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', function(e) {
+      if (this.files.length && currentFileEmployeeId !== null) {
+        addFiles(currentFileEmployeeId, this.files);
+        this.value = '';
+      }
+    });
+    // drag and drop
+    fileUploadArea.addEventListener('dragover', (e) => { e.preventDefault(); fileUploadArea.style.borderColor = '#1d3b57'; });
+    fileUploadArea.addEventListener('dragleave', () => { fileUploadArea.style.borderColor = ''; });
+    fileUploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileUploadArea.style.borderColor = '';
+      if (e.dataTransfer.files.length && currentFileEmployeeId !== null) {
+        addFiles(currentFileEmployeeId, e.dataTransfer.files);
+      }
+    });
+
+    fileList.addEventListener('click', function(e) {
+      if (e.target.classList.contains('delete-file')) {
+        const idx = parseInt(e.target.dataset.index);
+        if (!isNaN(idx) && currentFileEmployeeId !== null) {
+          deleteFile(currentFileEmployeeId, idx);
+        }
+      }
+    });
+
+    // search, reset, add, sync
+    searchBtn.addEventListener('click', (e) => { e.preventDefault(); applyFilter(); });
+    searchInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') applyFilter(); });
+    resetBtn.addEventListener('click', resetFilter);
+    addBtn.addEventListener('click', () => {
+      const name = prompt('Full name:')?.trim();
+      if (!name) return;
+      const role = prompt('Role:')?.trim() || 'Member';
+      const dept = prompt('Department:')?.trim() || 'General';
+      addEmployee(name, role, dept, 'active');
+    });
+    syncBtn.addEventListener('click', () => {
+      showToast('Syncing with backend ...', 'fa-cloud-upload-alt');
+      setTimeout(() => { showToast('✅ Synced', 'fa-check-circle'); }, 700);
+    });
+
+    // init
+    applyFilter();
+    setInterval(() => {
+      const now = new Date();
+      updateTimeSpan.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }, 30000);
+
+    window.__hr = { employees, fileStore, addEmployee, deleteEmployee, changeStatus, saveEmployeeData };
+  })();
+</script>
+</body>
+</html>
